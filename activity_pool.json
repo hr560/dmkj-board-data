@@ -1,52 +1,5 @@
 [
   {
-    "title": "安徽工业大学数学建模协会观影活动（61）",
-    "module": "chuangxin",
-    "points": 10.0,
-    "baseScore": 60,
-    "reasonBase": [
-      "低付出:观影"
-    ],
-    "joinNote": "待开放",
-    "deadline": "12-22 23:00",
-    "start": "未填写",
-    "location": "东区数理楼",
-    "activityId": "17499841",
-    "scope": "school",
-    "scopeCollege": "",
-    "blocked": false
-  },
-  {
-    "title": "电气学院青协蓝信封十一月回信活动（院19）",
-    "module": "shehui",
-    "points": 5.0,
-    "baseScore": 56,
-    "reasonBase": [],
-    "joinNote": "待开放",
-    "deadline": "12-20 22:00",
-    "start": "未填写",
-    "location": "线上(QQ群：1030711128）",
-    "activityId": "17569266",
-    "scope": "college",
-    "scopeCollege": "电气",
-    "blocked": false
-  },
-  {
-    "title": "电气学院青协蓝信封十月回信活动（院19）",
-    "module": "shehui",
-    "points": 5.0,
-    "baseScore": 56,
-    "reasonBase": [],
-    "joinNote": "待开放",
-    "deadline": "12-20 22:00",
-    "start": "未填写",
-    "location": "线上(QQ群：1030711128）",
-    "activityId": "17569152",
-    "scope": "college",
-    "scopeCollege": "电气",
-    "blocked": false
-  },
-  {
     "title": "安工大墨轩书画协会“墨绘嘉年，福启新岁”春联创作活动（61）",
     "module": "wenti",
     "points": 10.0,
