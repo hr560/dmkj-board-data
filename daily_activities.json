@@ -1,41 +1,5 @@
 [
   {
-    "title": "化工学院文艺部元旦晚会（5）",
-    "module": "wenti",
-    "points": 10.0,
-    "score": 78,
-    "joinNote": "待开放",
-    "deadline": "12-22 22:00",
-    "start": "未填写",
-    "location": "安徽工业大学秀山校区新大学生活动中心",
-    "activityId": "17609708",
-    "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"
-  },
-  {
-    "title": "安工大材料青协赴安工大幼儿园志愿活动第十七周（55项）",
-    "module": "shehui",
-    "points": 5.0,
-    "score": 78,
-    "joinNote": "报名中",
-    "deadline": "12-22 22:00",
-    "start": "未填写",
-    "location": "安工大附属幼儿园",
-    "activityId": "17592702",
-    "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"
-  },
-  {
-    "title": "化学与化工学院校园创意方案初赛（8）",
-    "module": "chuangxin",
-    "points": 5.0,
-    "score": 78,
-    "joinNote": "待开放",
-    "deadline": "12-23 18:00",
-    "start": "未填写",
-    "location": "线上",
-    "activityId": "17615679",
-    "reason": "创新创业能力学年缺5.0积分；毕业缺4学分"
-  },
-  {
     "title": "安徽工业大学“生产线大作战——团队协作闯关赛”活动（61）",
     "module": "chuangxin",
     "points": 5.0,
@@ -94,18 +58,6 @@
     "location": "马鞍山市图书馆",
     "activityId": "17614602",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"
-  },
-  {
-    "title": "化学与化工学院第二十届全国大学生生命科学竞赛初赛（8）",
-    "module": "chuangxin",
-    "points": 5.0,
-    "score": 73,
-    "joinNote": "待开放",
-    "deadline": "12-23 20:00",
-    "start": "未填写",
-    "location": "线上",
-    "activityId": "17323662",
-    "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:竞赛"
   },
   {
     "title": "化学与化工学院PPT大赛初赛（45）",
