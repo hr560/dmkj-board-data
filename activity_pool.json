@@ -1,20 +1,5 @@
 [
   {
-    "title": "安徽工业大学“生产线大作战——团队协作闯关赛”活动（61）",
-    "module": "chuangxin",
-    "points": 5.0,
-    "baseScore": 56,
-    "reasonBase": [],
-    "joinNote": "待开放",
-    "deadline": "12-25 09:00",
-    "start": "未填写",
-    "location": "东教D108",
-    "activityId": "17595570",
-    "scope": "school",
-    "scopeCollege": "",
-    "blocked": false
-  },
-  {
     "title": "安工大材料青协赴岱山敬老院第十七周周六志愿活动（55项）",
     "module": "shehui",
     "points": 5.0,
@@ -40,21 +25,6 @@
     "start": "未填写",
     "location": "安徽工业大学佳山校区老干处",
     "activityId": "17611761",
-    "scope": "school",
-    "scopeCollege": "",
-    "blocked": false
-  },
-  {
-    "title": "安徽工业大学校心理协会“内观静心营”（一）系列活动（22）",
-    "module": "",
-    "points": 5.0,
-    "baseScore": 56,
-    "reasonBase": [],
-    "joinNote": "待开放",
-    "deadline": "12-26 12:00",
-    "start": "未填写",
-    "location": "东区g3心理小剧场",
-    "activityId": "17614319",
     "scope": "school",
     "scopeCollege": "",
     "blocked": false
@@ -90,33 +60,16 @@
     "blocked": false
   },
   {
-    "title": "安徽工业大学校心理协会“内观静心营”（二）系列活动（22）",
-    "module": "",
+    "title": "化学与化工学院AI模拟面试初赛（46）",
+    "module": "chuangxin",
     "points": 5.0,
     "baseScore": 56,
     "reasonBase": [],
     "joinNote": "待开放",
-    "deadline": "12-27 12:00",
-    "start": "未填写",
-    "location": "东区g3心理小剧场",
-    "activityId": "17614398",
-    "scope": "school",
-    "scopeCollege": "",
-    "blocked": false
-  },
-  {
-    "title": "化学与化工学院PPT大赛初赛（45）",
-    "module": "chuangxin",
-    "points": 5.0,
-    "baseScore": 51,
-    "reasonBase": [
-      "高付出:大赛"
-    ],
-    "joinNote": "待开放",
-    "deadline": "12-25 12:00",
+    "deadline": "12-28 18:00",
     "start": "未填写",
     "location": "线上",
-    "activityId": "17604353",
+    "activityId": "17616272",
     "scope": "college",
     "scopeCollege": "化学与化工",
     "blocked": false
