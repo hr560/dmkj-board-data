@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>二课活动速览 · 安工大</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#f3f5f8;--face:#fff;--ink:#171a21;--sub:#8a93a3;--line:#e5e9f0;--num:"Bahnschrift","DIN Alternate","Helvetica Neue",-apple-system,sans-serif}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);padding:30px 18px 64px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto}
+header{margin-bottom:20px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+h1{font-size:27px;font-weight:800;letter-spacing:-1.1px;line-height:1.2}
+h1 .mark{display:inline-block;width:11px;height:11px;border-radius:3px;background:#dc2626;margin-right:9px;transform:translateY(-2px)}
+.sub{color:var(--sub);font-size:13px;margin-top:9px}
+.who{flex:none;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--face);color:var(--ink);padding:9px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.who.set{color:#2b5fd9;border-color:#c9d8f7}
+.who:hover{border-color:#b9c3d2}
+.tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#5b6577;background:#eef2f8;border:1px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:16px}
+.tip b{font-weight:700;color:var(--ink)}
+.tip button{border:0;background:none;color:#2b5fd9;font-weight:700;font-size:12px;cursor:pointer;padding:0}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--face);border:1px solid var(--line);border-radius:14px;margin-bottom:26px;overflow:hidden}
+.bar .cell{padding:15px 18px}
+.bar .cell+.cell{border-left:1px solid var(--line)}
+.bar .n{font-family:var(--num);font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1}
+.bar .l{font-size:12px;color:var(--sub);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;background:var(--face);border:1px solid var(--line);border-radius:13px;padding:19px 19px 16px 24px;overflow:hidden}
+.card .spine{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mod)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start}
+.icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.medal{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--face);box-shadow:0 0 0 1px var(--line)}
+.medal b{font-family:var(--num);font-size:23px;font-weight:700;line-height:1;letter-spacing:-1px}
+.medal span{font-size:10px;opacity:.9;margin-top:2px}
+.title{font-size:16px;font-weight:700;margin:15px 0 11px;line-height:1.42;letter-spacing:-.3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:11px;padding:4px 9px;border-radius:6px;font-weight:600}
+.tag.mod{font-weight:700}
+.tag.state{background:#eef4ff;color:#2b5fd9}
+.tag.state.soon{background:#fff3e2;color:#c2740a}
+.tag.pts{background:#f1f3f7;color:#5b6577}
+.tag.mine{background:#fde8ef;color:#be185d}
+.tag.scope{background:#eef2f7;color:#64748b}
+.joined-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.joined-box h2{font-size:15px;font-weight:800;color:#15803d;margin-bottom:12px}
+.joined-list{display:flex;flex-direction:column;gap:10px}
+.joined-item{background:var(--face);border:1px solid #dcfce7;border-radius:10px;padding:12px 14px}
+.joined-item .jt{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.joined-item .jm{font-size:12px;color:#5b6577;display:flex;flex-wrap:wrap;gap:6px 14px}
+.joined-item .jb{color:#15803d;font-weight:700}
+.joined-empty{font-size:12.5px;color:#4b5563}
+.info{border-top:1px solid var(--line);padding-top:11px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:4px 0}
+.row .k{color:var(--sub);flex:none}
+.row .v{font-weight:600;text-align:right;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .v.hot{color:#dc2626}
+.reason{margin-top:11px;font-size:11.5px;color:#6b7484;background:#f7f9fc;border-radius:7px;padding:8px 10px;line-height:1.55}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.aid{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aid-k{font-size:10px;color:var(--sub);letter-spacing:.3px}
+.aid-v{font-family:var(--num);font-size:12px;color:#4a5363;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.copy{font-size:11px;border:1px solid var(--line);background:var(--face);color:#2b5fd9;padding:6px 13px;border-radius:7px;cursor:pointer;font-weight:700;flex:none}
+.copy:active{background:#eef4ff}
+.empty{grid-column:1/-1;text-align:center;padding:64px 20px;color:var(--sub);font-size:14px;background:var(--face);border:1px solid var(--line);border-radius:13px}
+/* 资料面板：与数据条同款的白底细线，不用遮罩与阴影 */
+.panel{position:relative;background:var(--face);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#dc2626}
+.panel-in{padding:20px 22px 18px 26px}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.p-head h2{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.p-head p{font-size:12px;color:var(--sub);margin-top:5px}
+.x{border:0;background:none;color:var(--sub);font-size:12px;cursor:pointer;padding:2px 4px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--sub);font-weight:600}
+.fields input,.fields select{font-family:inherit;font-size:14px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 1px;outline:none;width:100%}
+.fields input:focus,.fields select:focus{border-bottom-color:#2b5fd9}
+.fields input::placeholder{color:#b6becb}
+.adv{margin-top:18px}
+.adv button{border:0;background:none;padding:0;font-size:12px;color:#2b5fd9;font-weight:700;cursor:pointer}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#5b6577}
+.pt input{font-family:var(--num);width:62px;font-size:14px;font-weight:700;color:var(--ink);border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 2px;text-align:right;outline:none}
+.pt input:focus{border-bottom-color:#2b5fd9}
+.p-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.go{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer}
+.go:active{background:#333947}
+.clr{border:0;background:none;color:var(--sub);font-size:12px;cursor:pointer;padding:0}
+.note{font-size:11.5px;color:#2b5fd9}
+footer{text-align:center;color:var(--sub);font-size:11px;margin-top:36px;line-height:1.9}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2b5fd9;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:600px){body{padding:24px 14px 48px}h1{font-size:23px}.bar .cell{padding:13px 12px}.bar .n{font-size:25px}.hd{flex-direction:column;gap:10px}.fields{grid-template-columns:1fr;gap:14px}.panel-in{padding:18px 16px 16px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hd">
+      <div><h1><span class="mark"></span>二课活动速览</h1><div class="sub" id="sub">安徽工业大学 · 更新于 12-26 11:56</div></div>
+      <button class="who" id="who">填资料看专属清单</button>
+    </div>
+  </header>
+  <div class="tip" id="tip">现在是公共清单。<b>填一次学号和学院</b>，就按你的二课缺口排出只属于你的活动。<button id="tip-btn">去填写 →</button></div>
+  <section class="panel" id="panel" hidden>
+    <div class="panel-in">
+      <div class="p-head">
+        <div><h2>我的资料</h2><p>只存在这台设备的浏览器里，不会上传；下次打开自动生效</p></div>
+        <button class="x" id="close">收起 ×</button>
+      </div>
+      <div class="fields">
+        <label>学号<input id="f-sid" inputmode="numeric" placeholder="如 269034008" autocomplete="off"></label>
+        <label>到梦空间账号<input id="f-acc" inputmode="tel" placeholder="手机号，仅作标识" autocomplete="off"></label>
+        <label>所在学院<select id="f-col"></select></label>
+      </div>
+      <div class="adv"><button id="adv">＋ 本学年已有积分（选填）</button>
+        <div class="pts" id="pts-box" hidden></div>
+      </div>
+      <div class="p-foot">
+        <button class="go" id="go">生成我的清单</button>
+        <button class="clr" id="clr">清除资料</button>
+        <span class="note" id="note"></span>
+      </div>
+    </div>
+  </section>
+  <section class="joined-box" id="joined-box" hidden></section>
+  <div class="bar" id="stats">
+    <div class="cell"><div class="n">25</div><div class="l">可参加活动</div></div>
+    <div class="cell"><div class="n">400</div><div class="l">已扫描活动</div></div>
+    <div class="cell"><div class="n">82</div><div class="l">最高推荐分</div></div>
+  </div>
+  <div class="grid" id="grid">
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#64748b;background:#64748b14">🔧</div>
+        <div class="medal" style="background:#dc2626" aria-label="推荐分 82"><b>82</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院科创办公技能培训（61）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 13:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 14:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学佳山校区教三南203</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；低付出:培训</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17616101</span></div>
+        <button class="copy" data-id="17616101" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#dc2626" aria-label="推荐分 82"><b>82</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工青年志愿者协会元旦晚会志愿者培训活动（56）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 18:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 08:20</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学秀山校区</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分；低付出:培训</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17649921</span></div>
+        <button class="copy" data-id="17649921" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安徽工业大学华数杯大学生数学建模英文赛活动（61）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">15.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">01-13 23:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">01-17 08:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">线上</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17641067</span></div>
+        <button class="copy" data-id="17641067" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#c026d3;background:#c026d314">🎨</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大墨轩书画协会“墨绘嘉年，福启新岁”春联创作活动（61）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-26 17:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 14:30</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">东校区新大活（具体时间地点看QQ群：1138529655</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17374630</span></div>
+        <button class="copy" data-id="17374630" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大材料青协赴岱山敬老院第十七周周日志愿活动（55项）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-26 20:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 08:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">马鞍山市岱山敬老院</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17603223</span></div>
+        <button class="copy" data-id="17603223" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大材料青协赴马鞍山市图书馆十七周周六志愿活动（55项）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-26 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 08:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">马鞍山市图书馆</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17614602</span></div>
+        <button class="copy" data-id="17614602" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工青年志愿者协会元旦晚会志愿者活动（55）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 18:30</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 08:05</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学秀山校区</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17649853</span></div>
+        <button class="copy" data-id="17649853" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#ea580c;background:#ea580c14">🎭</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化工学院男女混合排球冬季联赛观赛活动（化工vs微数）（33）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-28 10:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 11:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">马鞍山市会展中心</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17629865</span></div>
+        <button class="copy" data-id="17629865" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#ea580c;background:#ea580c14">🏃</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化工学院体育部足球联赛观赛活动（化工vs机械)（33）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-28 10:30</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 11:30</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">东校区操场</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17629794</span></div>
+        <button class="copy" data-id="17629794" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大材料青协赴安工大幼儿园志愿活动第十八周（55项）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-28 20:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-29 09:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安工大附属幼儿园</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17645549</span></div>
+        <button class="copy" data-id="17645549" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#db2777;background:#db277714">🎭</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大《太白月·少年心》大型原创音乐剧（校53）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-28 21:15</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-31 16:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学秀山校区新大学生活动中心大礼堂</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17619003</span></div>
+        <button class="copy" data-id="17619003" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#ea580c;background:#ea580c14">🎭</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化工学院男女混合排球冬季联赛决赛观赛活动（vs微数）（33）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 10:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-29 11:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">马鞍山市会展中心</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17629954</span></div>
+        <button class="copy" data-id="17629954" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#ea580c;background:#ea580c14">🎭</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化工学院男女混合排球冬季联赛观赛活动（化工vs材料）（33）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 10:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-29 11:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">马鞍山市会展中心</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17629915</span></div>
+        <button class="copy" data-id="17629915" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#ea580c">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#ea580c;background:#ea580c14">🏃</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化工学院体育部足球联赛观赛活动（化工vs研院)（33）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#ea580c;background:#ea580c12">文体素质拓展</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 10:30</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-29 11:30</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">东校区操场</span></div>
+      </div>
+      <p class="reason">文体素质拓展学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17629824</span></div>
+        <button class="copy" data-id="17629824" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院AI模拟面试决赛（46）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-30 09:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学佳山校区教三南103</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17649772</span></div>
+        <button class="copy" data-id="17649772" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 78"><b>78</b><span>分</span></div>
+      </div>
+      <h3 class="title">安工大材料青协赴安工大幼儿园元旦志愿活动（55项）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-31 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">01-01 07:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安工大附属幼儿园</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17645591</span></div>
+        <button class="copy" data-id="17645591" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">安徽工业大学美国大学生数学建模竞赛活动（61）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">15.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">01-13 23:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">01-29 08:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">线上</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:竞赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17641164</span></div>
+        <button class="copy" data-id="17641164" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院PPT大赛决赛（45）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">15.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-26 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 19:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学佳山校区教三南103</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17604671</span></div>
+        <button class="copy" data-id="17604671" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院AI影像比赛初赛（4）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 20:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 14:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">线上</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17616190</span></div>
+        <button class="copy" data-id="17616190" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院AIGC设计大赛初赛（32）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-28 09:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">线上</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17626113</span></div>
+        <button class="copy" data-id="17626113" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院塑料瓶创意改造比赛初赛（8）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-28 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-29 14:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学佳山校区教一106</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17616365</span></div>
+        <button class="copy" data-id="17616365" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#059669">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#059669;background:#05966914">🤝</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院化工楼实验室清扫活动（55）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#059669;background:#05966912">社会责任担当</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-30 08:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学秀山校区化学与化工学院</span></div>
+      </div>
+      <p class="reason">社会责任担当学年缺2.5积分；毕业缺2学分；高付出:清扫</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17651613</span></div>
+        <button class="copy" data-id="17651613" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#7c3aed">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#7c3aed;background:#7c3aed14">🏆</div>
+        <div class="medal" style="background:#ea580c" aria-label="推荐分 73"><b>73</b><span>分</span></div>
+      </div>
+      <h3 class="title">化学与化工学院AIGC设计大赛决赛（32）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#7c3aed;background:#7c3aed12">创新创业能力</span>
+        <span class="tag state soon">待开放</span>
+        <span class="tag pts">10.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-29 22:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-30 14:00</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">安徽工业大学佳山校区教三南201</span></div>
+      </div>
+      <p class="reason">创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛</p>
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17626459</span></div>
+        <button class="copy" data-id="17626459" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#64748b">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#475569;background:#47556914">📅</div>
+        <div class="medal" style="background:#2563eb" aria-label="推荐分 56"><b>56</b><span>分</span></div>
+      </div>
+      <h3 class="title">安徽工业大学校心理协会“内观静心营”（一）系列活动（22）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#64748b;background:#64748b12">待确认模块</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-26 12:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-26 14:30</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">东区g3心理小剧场</span></div>
+      </div>
+      
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17614319</span></div>
+        <button class="copy" data-id="17614319" onclick="copyId(this)">复制</button>
+      </div>
+    </article>
+
+    <article class="card" style="--mod:#64748b">
+      <div class="spine"></div>
+      <div class="card-head">
+        <div class="icon" style="color:#475569;background:#47556914">📅</div>
+        <div class="medal" style="background:#2563eb" aria-label="推荐分 56"><b>56</b><span>分</span></div>
+      </div>
+      <h3 class="title">安徽工业大学校心理协会“内观静心营”（二）系列活动（22）</h3>
+      <div class="tags">
+        <span class="tag mod" style="color:#64748b;background:#64748b12">待确认模块</span>
+        <span class="tag state open">报名中</span>
+        <span class="tag pts">5.0 积分</span>
+      </div>
+      <div class="info">
+        <div class="row"><span class="k">报名截止</span><span class="v hot">12-27 12:00</span></div>
+        <div class="row"><span class="k">活动时间</span><span class="v">12-27 14:30</span></div>
+        <div class="row"><span class="k">地点</span><span class="v">东区g3心理小剧场</span></div>
+      </div>
+      
+      <div class="foot">
+        <div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">17614398</span></div>
+        <button class="copy" data-id="17614398" onclick="copyId(this)">复制</button>
+      </div>
+    </article></div>
+  <footer>数据来自到梦空间 · 仅供检索参考，不会自动报名<br>看中活动请在 App 内搜索活动 ID 参加 · 每天北京时间 8:00 更新</footer>
+</div>
+<script>
+
+const CFG = {"mods": {"sixiang": ["思想政治素养", "#dc2626"], "shehui": ["社会责任担当", "#059669"], "shijian": ["实践实习能力", "#2563eb"], "chuangxin": ["创新创业能力", "#7c3aed"], "wenti": ["文体素质拓展", "#ea580c"], "jingying": ["菁英成长履历", "#0891b2"], "jineng": ["技能培训认证", "#64748b"]}, "modDefs": {"sixiang": [2.5, 2, "思想政治素养"], "shehui": [2.5, 2, "社会责任担当"], "shijian": [2.5, 2, "实践实习能力"], "chuangxin": [5.0, 4, "创新创业能力"], "wenti": [2.5, 2, "文体素质拓展"], "jingying": [0.0, 0, "菁英成长履历"], "jineng": [0.0, 0, "技能培训认证"]}, "icons": [["观影|电影|观看|影评", "🎬", "#e11d48"], ["春联|书法|书画|创作|艺术|绘画|展览|剪纸", "🎨", "#c026d3"], ["竞赛|大赛|挑战杯|互联网\\+|建模|科技|专利|论文|创新|创业|智能车", "🏆", "#7c3aed"], ["志愿|公益|支教|助残|服务|清扫|环保|劳动|慈善", "🤝", "#059669"], ["讲座|讲坛|报告会|沙龙|分享会|阅读|读书|谈心", "📚", "#2563eb"], ["体育|运动|篮球|足球|羽毛球|乒乓|跑步|体质|竞技|运动会", "🏃", "#ea580c"], ["团日|党校|团校|思政|团课|青马|理想信念|爱国|主题报告", "🚩", "#dc2626"], ["实习|实践|三下乡|见习|挂职|访学|岗位", "🛠️", "#0891b2"], ["培训|技能|证书|四六级|普通话|计算机等级|考证", "🔧", "#64748b"], ["晚会|文艺|合唱|演出|文化节|音乐|艺术节", "🎭", "#db2777"], ["宣讲|会议|培训会", "📢", "#0d9488"]], "moduleIcons": {"sixiang": ["🚩", "#dc2626"], "shehui": ["🤝", "#059669"], "shijian": ["🛠️", "#2563eb"], "chuangxin": ["🏆", "#7c3aed"], "wenti": ["🎭", "#ea580c"], "jingying": ["⭐", "#0891b2"], "jineng": ["🔧", "#64748b"]}, "defaultIcon": ["📅", "#475569"], "colleges": ["化学工程学院", "机械工程学院", "材料科学与工程学院", "电气与信息工程学院", "计算机科学与技术学院", "土木工程学院", "建筑工程学院", "冶金工程学院", "管理科学与工程学院", "商学院", "经济学院", "公共管理与法学院", "外国语学院", "数理科学与工程学院", "艺术与设计学院", "马克思主义学院", "体育部", "创新创业学院"]};
+const SNAP = {"items": [{"title": "化学与化工学院科创办公技能培训（61）", "module": "chuangxin", "points": 5.0, "score": 82, "joinNote": "报名中", "deadline": "12-27 13:00", "start": "12-27 14:00", "location": "安徽工业大学佳山校区教三南203", "activityId": "17616101", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；低付出:培训"}, {"title": "化学与化工青年志愿者协会元旦晚会志愿者培训活动（56）", "module": "shehui", "points": 5.0, "score": 82, "joinNote": "报名中", "deadline": "12-27 18:00", "start": "12-28 08:20", "location": "安徽工业大学秀山校区", "activityId": "17649921", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分；低付出:培训"}, {"title": "安徽工业大学华数杯大学生数学建模英文赛活动（61）", "module": "chuangxin", "points": 15.0, "score": 78, "joinNote": "报名中", "deadline": "01-13 23:00", "start": "01-17 08:00", "location": "线上", "activityId": "17641067", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分"}, {"title": "安工大墨轩书画协会“墨绘嘉年，福启新岁”春联创作活动（61）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "报名中", "deadline": "12-26 17:00", "start": "12-27 14:30", "location": "东校区新大活（具体时间地点看QQ群：1138529655", "activityId": "17374630", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "安工大材料青协赴岱山敬老院第十七周周日志愿活动（55项）", "module": "shehui", "points": 5.0, "score": 78, "joinNote": "报名中", "deadline": "12-26 20:00", "start": "12-27 08:00", "location": "马鞍山市岱山敬老院", "activityId": "17603223", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"}, {"title": "安工大材料青协赴马鞍山市图书馆十七周周六志愿活动（55项）", "module": "shehui", "points": 5.0, "score": 78, "joinNote": "报名中", "deadline": "12-26 22:00", "start": "12-27 08:00", "location": "马鞍山市图书馆", "activityId": "17614602", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"}, {"title": "化学与化工青年志愿者协会元旦晚会志愿者活动（55）", "module": "shehui", "points": 5.0, "score": 78, "joinNote": "报名中", "deadline": "12-27 18:30", "start": "12-28 08:05", "location": "安徽工业大学秀山校区", "activityId": "17649853", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"}, {"title": "化工学院男女混合排球冬季联赛观赛活动（化工vs微数）（33）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "报名中", "deadline": "12-28 10:00", "start": "12-28 11:00", "location": "马鞍山市会展中心", "activityId": "17629865", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "化工学院体育部足球联赛观赛活动（化工vs机械)（33）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "报名中", "deadline": "12-28 10:30", "start": "12-28 11:30", "location": "东校区操场", "activityId": "17629794", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "安工大材料青协赴安工大幼儿园志愿活动第十八周（55项）", "module": "shehui", "points": 5.0, "score": 78, "joinNote": "待开放", "deadline": "12-28 20:00", "start": "12-29 09:00", "location": "安工大附属幼儿园", "activityId": "17645549", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"}, {"title": "安工大《太白月·少年心》大型原创音乐剧（校53）", "module": "wenti", "points": 5.0, "score": 78, "joinNote": "报名中", "deadline": "12-28 21:15", "start": "12-31 16:00", "location": "安徽工业大学秀山校区新大学生活动中心大礼堂", "activityId": "17619003", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "化工学院男女混合排球冬季联赛决赛观赛活动（vs微数）（33）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "待开放", "deadline": "12-29 10:00", "start": "12-29 11:00", "location": "马鞍山市会展中心", "activityId": "17629954", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "化工学院男女混合排球冬季联赛观赛活动（化工vs材料）（33）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "待开放", "deadline": "12-29 10:00", "start": "12-29 11:00", "location": "马鞍山市会展中心", "activityId": "17629915", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "化工学院体育部足球联赛观赛活动（化工vs研院)（33）", "module": "wenti", "points": 10.0, "score": 78, "joinNote": "待开放", "deadline": "12-29 10:30", "start": "12-29 11:30", "location": "东校区操场", "activityId": "17629824", "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分"}, {"title": "化学与化工学院AI模拟面试决赛（46）", "module": "chuangxin", "points": 10.0, "score": 78, "joinNote": "待开放", "deadline": "12-29 22:00", "start": "12-30 09:00", "location": "安徽工业大学佳山校区教三南103", "activityId": "17649772", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分"}, {"title": "安工大材料青协赴安工大幼儿园元旦志愿活动（55项）", "module": "shehui", "points": 5.0, "score": 78, "joinNote": "待开放", "deadline": "12-31 22:00", "start": "01-01 07:00", "location": "安工大附属幼儿园", "activityId": "17645591", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分"}, {"title": "安徽工业大学美国大学生数学建模竞赛活动（61）", "module": "chuangxin", "points": 15.0, "score": 73, "joinNote": "报名中", "deadline": "01-13 23:00", "start": "01-29 08:00", "location": "线上", "activityId": "17641164", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:竞赛"}, {"title": "化学与化工学院PPT大赛决赛（45）", "module": "chuangxin", "points": 15.0, "score": 73, "joinNote": "报名中", "deadline": "12-26 22:00", "start": "12-27 19:00", "location": "安徽工业大学佳山校区教三南103", "activityId": "17604671", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛"}, {"title": "化学与化工学院AI影像比赛初赛（4）", "module": "chuangxin", "points": 5.0, "score": 73, "joinNote": "报名中", "deadline": "12-27 20:00", "start": "12-28 14:00", "location": "线上", "activityId": "17616190", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛"}, {"title": "化学与化工学院AIGC设计大赛初赛（32）", "module": "chuangxin", "points": 5.0, "score": 73, "joinNote": "报名中", "deadline": "12-27 22:00", "start": "12-28 09:00", "location": "线上", "activityId": "17626113", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛"}, {"title": "化学与化工学院塑料瓶创意改造比赛初赛（8）", "module": "chuangxin", "points": 5.0, "score": 73, "joinNote": "报名中", "deadline": "12-28 22:00", "start": "12-29 14:00", "location": "安徽工业大学佳山校区教一106", "activityId": "17616365", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛"}, {"title": "化学与化工学院化工楼实验室清扫活动（55）", "module": "shehui", "points": 5.0, "score": 73, "joinNote": "待开放", "deadline": "12-29 22:00", "start": "12-30 08:00", "location": "安徽工业大学秀山校区化学与化工学院", "activityId": "17651613", "reason": "社会责任担当学年缺2.5积分；毕业缺2学分；高付出:清扫"}, {"title": "化学与化工学院AIGC设计大赛决赛（32）", "module": "chuangxin", "points": 10.0, "score": 73, "joinNote": "待开放", "deadline": "12-29 22:00", "start": "12-30 14:00", "location": "安徽工业大学佳山校区教三南201", "activityId": "17626459", "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛"}, {"title": "安徽工业大学校心理协会“内观静心营”（一）系列活动（22）", "module": "", "points": 5.0, "score": 56, "joinNote": "报名中", "deadline": "12-26 12:00", "start": "12-26 14:30", "location": "东区g3心理小剧场", "activityId": "17614319", "reason": ""}, {"title": "安徽工业大学校心理协会“内观静心营”（二）系列活动（22）", "module": "", "points": 5.0, "score": 56, "joinNote": "报名中", "deadline": "12-27 12:00", "start": "12-27 14:30", "location": "东区g3心理小剧场", "activityId": "17614398", "reason": ""}], "meta": {"school": "安徽工业大学", "briefs": 400, "joinedCount": 0, "generated_at": "2026-12-26T11:56:36"}, "joined": []};
+const ACT_URL = 'https://raw.githubusercontent.com/hr560/dmkj-board-data/main/daily_activities.json';
+const META_URL = 'https://raw.githubusercontent.com/hr560/dmkj-board-data/main/daily_meta.json';
+const POOL_URL = 'https://raw.githubusercontent.com/hr560/dmkj-board-data/main/activity_pool.json';
+const SOURCES = [["https://cdn.jsdelivr.net/gh/hr560/dmkj-board-data@main/daily_activities.json", "https://cdn.jsdelivr.net/gh/hr560/dmkj-board-data@main/daily_meta.json", "https://cdn.jsdelivr.net/gh/hr560/dmkj-board-data@main/activity_pool.json", "https://cdn.jsdelivr.net/gh/hr560/dmkj-board-data@main/joined_activities.json"], ["https://raw.githubusercontent.com/hr560/dmkj-board-data/main/daily_activities.json", "https://raw.githubusercontent.com/hr560/dmkj-board-data/main/daily_meta.json", "https://raw.githubusercontent.com/hr560/dmkj-board-data/main/activity_pool.json", "https://raw.githubusercontent.com/hr560/dmkj-board-data/main/joined_activities.json"], ["./daily_activities.json", "./daily_meta.json", "./activity_pool.json", "./joined_activities.json"]];
+const JOINED_URL = 'https://raw.githubusercontent.com/hr560/dmkj-board-data/main/joined_activities.json';
+const KEY = 'ahut-erke-profile-v1';
+let POOL = null, PUB = SNAP.items, META = SNAP.meta, JOINED = SNAP.joined || [], LIVE = false, PROF = readProfile();
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pickIcon(title,mod){
+  for(const [pat,icon,color] of CFG.icons){try{if(new RegExp(pat,'i').test(title))return [icon,color];}catch(e){}}
+  return CFG.moduleIcons[mod]||CFG.defaultIcon;
+}
+function scoreColor(s){return s>=80?'#dc2626':s>=65?'#ea580c':s>=50?'#2563eb':'#64748b';}
+function fmtTime(iso){
+  if(!iso)return '';
+  const d=new Date(iso);
+  if(isNaN(d.getTime()))return iso;
+  const p=n=>String(n).padStart(2,'0');
+  return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function sameCollege(a,b){
+  if(!a||!b)return false;
+  a=String(a).trim();b=String(b).trim();
+  if(a===b||a.indexOf(b)>=0||b.indexOf(a)>=0)return true;
+  const al=['化工','化学工程'];
+  return al.some(x=>a.indexOf(x)>=0)&&al.some(x=>b.indexOf(x)>=0);
+}
+function canJoin(it,college){
+  if(it.blocked)return false;
+  if(it.scope==='school'||!it.scope)return true;
+  return sameCollege(it.scopeCollege,college);
+}
+function personalScore(base,rb,module,year,total){
+  let s=Number(base)||0;const rs=[];
+  const m=CFG.modDefs[module];
+  if(m&&m[0]>0){
+    const earned=Number((year||{})[module]||0),def=Math.max(0,m[0]-earned);
+    if(def>0){s+=Math.min(14,def/m[0]*14);rs.push(m[2]+'学年缺'+def.toFixed(1)+'积分');}
+    const tp=Number((total||{})[module]||0),gd=Math.max(0,m[1]-Math.floor(tp/5));
+    if(gd>0){s+=Math.min(8,gd/m[1]*8);rs.push('毕业缺'+gd+'学分');}
+  }else if(m){s+=2;}
+  (rb||[]).forEach(x=>rs.push(x));
+  return [Math.max(0,Math.min(100,Math.round(s))),rs.slice(0,4).join('；')];
+}
+function buildFromPool(pool,p){
+  const year=p.year||{},total={};
+  return (pool||[]).filter(it=>canJoin(it,p.college)).map(it=>{
+    const r=personalScore(it.baseScore,it.reasonBase,it.module,year,total);
+    const o=Object.assign({},it);o.score=r[0];o.reason=r[1];
+    o.scopeNote=it.scope==='college'?'本院活动':'校级/未标注';
+    return o;
+  });
+}
+function isMine(it){
+  if(it.scope==='college'||String(it.scopeNote||'').indexOf('本院')>=0)return true;
+  return /化学与化工|化学工程|化工学院/.test(it.title||'');
+}
+function cardHTML(it){
+  const title=esc(it.title||'未命名活动');
+  const pair=pickIcon(it.title||'',it.module||'');const icon=pair[0],ic=pair[1];
+  const score=parseInt(it.score||0);const sc=scoreColor(score);
+  const mod=CFG.mods[it.module]||['待确认模块','#64748b'];
+  const state=esc(it.joinNote||it.joinState||'');
+  const stateCls=state.indexOf('待开放')>=0?'soon':'open';
+  const mine=isMine(it);
+  const reason=esc(it.reason||'');
+  const aid=esc(it.activityId||'');
+  return '<article class="card" style="--mod:'+mod[1]+'">'+
+    '<div class="spine"></div>'+
+    '<div class="card-head">'+
+      '<div class="icon" style="color:'+ic+';background:'+ic+'14">'+icon+'</div>'+
+      '<div class="medal" style="background:'+sc+'" aria-label="推荐分 '+score+'"><b>'+score+'</b><span>分</span></div>'+
+    '</div>'+
+    '<h3 class="title">'+title+'</h3>'+
+    '<div class="tags">'+
+      '<span class="tag mod" style="color:'+mod[1]+';background:'+mod[1]+'12">'+esc(mod[0])+'</span>'+
+      (mine?'<span class="tag mine">本院专属</span>':'<span class="tag scope">校级</span>')+
+      '<span class="tag state '+stateCls+'">'+state+'</span>'+
+      '<span class="tag pts">'+esc(it.points||0)+' 积分</span>'+
+    '</div>'+
+    '<div class="info">'+
+      '<div class="row"><span class="k">报名截止</span><span class="v hot">'+esc(it.deadline||'未填写')+'</span></div>'+
+      '<div class="row"><span class="k">活动时间</span><span class="v">'+esc(it.start||'未填写')+'</span></div>'+
+      '<div class="row"><span class="k">地点</span><span class="v">'+esc(it.location||'未填写')+'</span></div>'+
+    '</div>'+
+    (reason?'<p class="reason">'+reason+'</p>':'')+
+    '<div class="foot">'+
+      '<div class="aid"><span class="aid-k">活动 ID</span><span class="aid-v">'+aid+'</span></div>'+
+      '<button class="copy" data-id="'+aid+'" onclick="copyId(this)">复制</button>'+
+    '</div>'+
+  '</article>';
+}
+function paintJoined(list){
+  const box=document.getElementById('joined-box');
+  if(!box)return;
+  const arr=Array.isArray(list)?list:[];
+  box.hidden=false;
+  box.innerHTML='<h2>我已报名 · 待参加（'+arr.length+'）</h2>'+
+    (arr.length?'<div class="joined-list">'+arr.map(it=>{
+      const mod=CFG.mods[it.module]||['待确认模块','#64748b'];
+      return '<div class="joined-item"><div class="jt">'+esc(it.title||'未命名活动')+'</div>'+
+        '<div class="jm"><span class="jb">'+esc(it.joinNote||'已报名 · 待参加')+'</span>'+
+        '<span>'+esc(mod[0])+'</span><span>'+esc(it.points||0)+' 积分</span>'+
+        '<span>活动时间：'+esc(it.start||'未填写')+'</span>'+
+        '<span>地点：'+esc(it.location||'未填写')+'</span>'+
+        '<span>活动ID：'+esc(it.activityId||'')+'</span></div></div>';
+    }).join('')+'</div>':'<div class="joined-empty">当前没有已报名且尚未结束的活动。</div>');
+}
+function paint(items,meta,live){
+  // 本院专属优先，其次「报名中」优先于「待开放」，再按推荐分降序
+  const sorted=(items||[]).slice().sort((a,b)=>{
+    const m=(isMine(b)?1:0)-(isMine(a)?1:0);
+    if(m)return m;
+    const open=x=>String(x.joinNote||x.joinState||'').indexOf('待开放')>=0?0:1;
+    const o=open(b)-open(a);
+    if(o)return o;
+    return parseInt(b.score||0)-parseInt(a.score||0);
+  });
+  const mineCount=sorted.filter(isMine).length;
+  const openCount=sorted.filter(x=>String(x.joinNote||x.joinState||'').indexOf('待开放')<0).length;
+  document.getElementById('stats').innerHTML=
+    '<div class="cell"><div class="n">'+mineCount+'</div><div class="l">本院专属</div></div>'+
+    '<div class="cell"><div class="n">'+openCount+'</div><div class="l">正在报名</div></div>'+
+    '<div class="cell"><div class="n">'+sorted.length+'</div><div class="l">可参加活动</div></div>';
+  document.getElementById('grid').innerHTML=sorted.length
+    ?sorted.map(cardHTML).join('')
+    :'<div class="empty">当前没有符合你身份且可报名的活动。明天再来看看。</div>';
+  const who=document.getElementById('who');
+  const tip=document.getElementById('tip');
+  let head='化工学院专属';
+  if(PROF&&PROF.college){head=esc(PROF.college);
+    if(PROF.sid)head+=' · '+esc(String(PROF.sid).slice(-4))+' 号';}
+  document.getElementById('sub').textContent=
+    head+' · 更新于 '+fmtTime(meta.generated_at)+(live?'':'（离线快照）');
+  who.textContent=PROF&&PROF.college?'我的资料 ✓':'填资料看专属清单';
+  who.classList.toggle('set',!!(PROF&&PROF.college));
+  tip.hidden=!!(PROF&&PROF.college);
+}
+function readProfile(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function saveProfile(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}
+function fillForm(p){
+  p=p||{};
+  document.getElementById('f-sid').value=p.sid||'';
+  document.getElementById('f-acc').value=p.account||'';
+  document.getElementById('f-col').value=p.college||'化学工程学院';
+  const y=p.year||{};
+  Object.keys(CFG.modDefs).forEach(k=>{
+    const el=document.getElementById('p-'+k);if(el)el.value=(y[k]!=null?y[k]:'');
+  });
+}
+function collectForm(){
+  const year={};
+  Object.keys(CFG.modDefs).forEach(k=>{
+    const el=document.getElementById('p-'+k);
+    const v=el?parseFloat(el.value):NaN;
+    if(!isNaN(v)&&v>0)year[k]=v;
+  });
+  return {sid:document.getElementById('f-sid').value.trim(),
+          account:document.getElementById('f-acc').value.trim(),
+          college:document.getElementById('f-col').value,year:year};
+}
+function apply(){
+  if(PROF&&PROF.college&&POOL){paint(buildFromPool(POOL,PROF),META,true);return true;}
+  return false;
+}
+function togglePanel(force){
+  const el=document.getElementById('panel');
+  const open=force==null?!el.hidden:force;
+  el.hidden=!open;
+  if(open)document.getElementById('f-sid').focus();
+}
+function copyId(b){
+  const id=b.dataset.id;
+  navigator.clipboard.writeText(id).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1500);})
+   .catch(()=>{b.textContent='请长按复制';});
+}
+async function load(){
+  paint(SNAP.items,SNAP.meta,false);
+  paintJoined(SNAP.joined);
+  const t=Date.now();
+  // 并行尝试所有数据源，取 generated_at 最新的一份，避免 CDN 缓存拖慢更新
+  const results=await Promise.all(SOURCES.map(async src=>{
+    try{
+      const [a,m,p,j]=await Promise.all([
+        fetch(src[0]+'?t='+t).then(r=>{if(!r.ok)throw new Error('http');return r.json();}),
+        fetch(src[1]+'?t='+t).then(r=>{if(!r.ok)throw new Error('http');return r.json();}),
+        fetch(src[2]+'?t='+t).then(r=>{if(!r.ok)return null;return r.json();}).catch(()=>null),
+        fetch(src[3]+'?t='+t).then(r=>{if(!r.ok)return null;return r.json();}).catch(()=>null)
+      ]);
+      if(!m||typeof m!=='object'||!m.generated_at)return null;
+      return {a:a,m:m,p:p,j:j,ts:Date.parse(m.generated_at)||0};
+    }catch(e){return null;}
+  }));
+  let best=null;
+  for(const r of results){if(r&&(!best||r.ts>best.ts))best=r;}
+  const snapTs=Date.parse(SNAP.meta.generated_at)||0;
+  if(best&&best.ts>=snapTs){
+    META=best.m;POOL=Array.isArray(best.p)?best.p:null;
+    PUB=Array.isArray(best.a)?best.a:SNAP.items;
+    JOINED=Array.isArray(best.j)?best.j:(SNAP.joined||[]);LIVE=true;
+    if(!apply())paint(PUB,META,true);
+    paintJoined(JOINED);
+    return;
+  }
+  if(best||snapTs>0){LIVE=true;paint(SNAP.items,SNAP.meta,true);paintJoined(SNAP.joined);return;}
+  const note=document.getElementById('note');
+  if(note)note.textContent='网络无法获取最新数据，当前为离线快照';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  const sel=document.getElementById('f-col');
+  CFG.colleges.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+  const box=document.getElementById('pts-box');
+  Object.keys(CFG.modDefs).forEach(k=>{
+    const m=CFG.modDefs[k];
+    const d=document.createElement('label');d.className='pt';
+    d.innerHTML='<span>'+esc(m[2])+'</span><input type="number" min="0" step="0.5" placeholder="0" id="p-'+k+'">';
+    box.appendChild(d);
+  });
+  fillForm(PROF);
+  document.getElementById('who').addEventListener('click',()=>togglePanel());
+  document.getElementById('close').addEventListener('click',()=>togglePanel(false));
+  document.getElementById('tip-btn').addEventListener('click',()=>togglePanel(true));
+  document.getElementById('adv').addEventListener('click',()=>{
+    box.hidden=!box.hidden;
+    document.getElementById('adv').textContent=box.hidden?'＋ 本学年已有积分（选填）':'－ 收起积分填写';
+  });
+  document.getElementById('go').addEventListener('click',()=>{
+    const c=collectForm();
+    if(!c.sid&&!c.account&&!c.college){return;}
+    PROF=c;saveProfile(PROF);
+    const ok=apply();
+    document.getElementById('note').textContent=ok?'已按你的资料重新排好':'资料已保存，联网后自动生效';
+    togglePanel(false);
+  });
+  document.getElementById('clr').addEventListener('click',()=>{
+    PROF=null;try{localStorage.removeItem(KEY)}catch(e){}
+    fillForm(null);
+    paint(PUB,META,LIVE);
+    document.getElementById('note').textContent='已清除，回到公共清单';
+    togglePanel(false);
+  });
+  load();
+});
+
+</script>
+</body>
+</html>
