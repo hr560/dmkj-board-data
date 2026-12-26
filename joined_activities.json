@@ -22,5 +22,29 @@
     "location": "线上",
     "activityId": "17589098",
     "scopeNote": "校级/未标注"
+  },
+  {
+    "title": "化学与化工学院AI模拟面试初赛（46）",
+    "module": "chuangxin",
+    "points": 5.0,
+    "joinNote": "已报名 · 待参加",
+    "start": "12-28 20:00",
+    "deadline": "12-28 18:00",
+    "end": "12-28 21:00",
+    "location": "线上",
+    "activityId": "17616272",
+    "scopeNote": "本院活动"
+  },
+  {
+    "title": "化学与化工学院简历制作评比初赛（24）",
+    "module": "chuangxin",
+    "points": 5.0,
+    "joinNote": "已报名 · 待参加",
+    "start": "12-29 19:00",
+    "deadline": "12-28 22:00",
+    "end": "12-29 21:00",
+    "location": "线上",
+    "activityId": "17616447",
+    "scopeNote": "本院活动"
   }
 ]
