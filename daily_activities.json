@@ -11,7 +11,8 @@
     "activityId": "17616101",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；低付出:培训",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工青年志愿者协会元旦晚会志愿者培训活动（56）",
@@ -25,7 +26,8 @@
     "activityId": "17649921",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分；低付出:培训",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "安徽工业大学华数杯大学生数学建模英文赛活动（61）",
@@ -39,7 +41,8 @@
     "activityId": "17641067",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "15 积分 = 3 学分"
   },
   {
     "title": "安工大墨轩书画协会“墨绘嘉年，福启新岁”春联创作活动（61）",
@@ -53,7 +56,8 @@
     "activityId": "17374630",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "安工大材料青协赴岱山敬老院第十七周周日志愿活动（55项）",
@@ -67,7 +71,8 @@
     "activityId": "17603223",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "安工大材料青协赴马鞍山市图书馆十七周周六志愿活动（55项）",
@@ -81,7 +86,8 @@
     "activityId": "17614602",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工青年志愿者协会元旦晚会志愿者活动（55）",
@@ -95,7 +101,8 @@
     "activityId": "17649853",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化工学院男女混合排球冬季联赛观赛活动（化工vs微数）（33）",
@@ -109,7 +116,8 @@
     "activityId": "17629865",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "化工学院体育部足球联赛观赛活动（化工vs机械)（33）",
@@ -123,7 +131,8 @@
     "activityId": "17629794",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "安工大材料青协赴安工大幼儿园志愿活动第十八周（55项）",
@@ -137,7 +146,8 @@
     "activityId": "17645549",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "安工大《太白月·少年心》大型原创音乐剧（校53）",
@@ -151,7 +161,8 @@
     "activityId": "17619003",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化工学院男女混合排球冬季联赛决赛观赛活动（vs微数）（33）",
@@ -165,7 +176,8 @@
     "activityId": "17629954",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "化工学院男女混合排球冬季联赛观赛活动（化工vs材料）（33）",
@@ -179,7 +191,8 @@
     "activityId": "17629915",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "化工学院体育部足球联赛观赛活动（化工vs研院)（33）",
@@ -193,7 +206,8 @@
     "activityId": "17629824",
     "reason": "文体素质拓展学年缺2.5积分；毕业缺2学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "化学与化工学院AI模拟面试决赛（46）",
@@ -207,7 +221,8 @@
     "activityId": "17649772",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "安工大材料青协赴安工大幼儿园元旦志愿活动（55项）",
@@ -221,7 +236,8 @@
     "activityId": "17645591",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "安徽工业大学美国大学生数学建模竞赛活动（61）",
@@ -235,7 +251,8 @@
     "activityId": "17641164",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:竞赛",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "15 积分 = 3 学分"
   },
   {
     "title": "化学与化工学院PPT大赛决赛（45）",
@@ -249,7 +266,8 @@
     "activityId": "17604671",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "15 积分 = 3 学分"
   },
   {
     "title": "化学与化工学院AI影像比赛初赛（4）",
@@ -263,7 +281,8 @@
     "activityId": "17616190",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工学院AIGC设计大赛初赛（32）",
@@ -277,7 +296,8 @@
     "activityId": "17626113",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工学院塑料瓶创意改造比赛初赛（8）",
@@ -291,7 +311,8 @@
     "activityId": "17616365",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:比赛",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工学院化工楼实验室清扫活动（55）",
@@ -305,7 +326,8 @@
     "activityId": "17651613",
     "reason": "社会责任担当学年缺2.5积分；毕业缺2学分；高付出:清扫",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工学院AIGC设计大赛决赛（32）",
@@ -319,7 +341,8 @@
     "activityId": "17626459",
     "reason": "创新创业能力学年缺5.0积分；毕业缺4学分；高付出:大赛",
     "scopeNote": "本院活动",
-    "scope": "college"
+    "scope": "college",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "安徽工业大学校心理协会“内观静心营”（一）系列活动（22）",
@@ -333,7 +356,8 @@
     "activityId": "17614319",
     "reason": "",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "安徽工业大学校心理协会“内观静心营”（二）系列活动（22）",
@@ -347,6 +371,7 @@
     "activityId": "17614398",
     "reason": "",
     "scopeNote": "校级/未标注",
-    "scope": "school"
+    "scope": "school",
+    "creditLabel": "5 积分 = 1 学分"
   }
 ]
