@@ -9,7 +9,8 @@
     "end": "12-31 20:00",
     "location": "活动地点：线上\r\n（一群：1124517534\r\n（二群：1132531335）\r\n（三群：1130059978）\r\n（四群：1130059789）",
     "activityId": "17382335",
-    "scopeNote": "校级/未标注"
+    "scopeNote": "校级/未标注",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "安徽工业大学冬晖工大·镜拾清辰——冬日线上摄影比赛（61）",
@@ -21,7 +22,8 @@
     "end": "12-31 22:00",
     "location": "线上",
     "activityId": "17589098",
-    "scopeNote": "校级/未标注"
+    "scopeNote": "校级/未标注",
+    "creditLabel": "10 积分 = 2 学分"
   },
   {
     "title": "化学与化工学院AI模拟面试初赛（46）",
@@ -33,7 +35,8 @@
     "end": "12-28 21:00",
     "location": "线上",
     "activityId": "17616272",
-    "scopeNote": "本院活动"
+    "scopeNote": "本院活动",
+    "creditLabel": "5 积分 = 1 学分"
   },
   {
     "title": "化学与化工学院简历制作评比初赛（24）",
@@ -45,6 +48,7 @@
     "end": "12-29 21:00",
     "location": "线上",
     "activityId": "17616447",
-    "scopeNote": "本院活动"
+    "scopeNote": "本院活动",
+    "creditLabel": "5 积分 = 1 学分"
   }
 ]
