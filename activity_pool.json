@@ -1,22 +1,5 @@
 [
   {
-    "title": "安徽工业大学“书香润心”读书分享会（校61）",
-    "module": "sixiang",
-    "points": 10.0,
-    "baseScore": 60,
-    "reasonBase": [
-      "低付出:分享会"
-    ],
-    "joinNote": "报名中",
-    "deadline": "12-30 21:00",
-    "start": "12-31 09:00",
-    "location": "佳山校区教一",
-    "activityId": "17681931",
-    "scope": "school",
-    "scopeCollege": "",
-    "blocked": false
-  },
-  {
     "title": "化工学院男子排球冬季联赛观赛活动（化工vs商院）（33）",
     "module": "wenti",
     "points": 10.0,
